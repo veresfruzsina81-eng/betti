@@ -10,10 +10,10 @@
 
     <meta
         name="description"
-        content="Bettianyu lengyel programozó professzionális bemutatkozó weboldala."
+        content="Bettianyu Roblox játékfejlesztő és Lua programozó portfóliója."
     >
 
-    <title>Bettianyu | Lengyel programozó</title>
+    <title>Bettianyu | Roblox játékfejlesztő</title>
 
     <link rel="stylesheet" href="style.css">
 
@@ -21,30 +21,57 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap"
         rel="stylesheet"
     >
+
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <div class="background-decoration background-decoration-one"></div>
-    <div class="background-decoration background-decoration-two"></div>
+    <!-- Egér mozgását követő fény -->
+    <div class="cursor-glow"></div>
 
+    <!-- Animált háttér -->
+    <div class="background">
+        <div class="background-grid"></div>
+        <div class="background-noise"></div>
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+    </div>
+
+    <!-- Navigáció -->
     <header class="header">
         <div class="container navigation">
 
             <a href="#kezdolap" class="logo">
-                <span class="logo-bracket">&lt;</span>
-                Bettianyu
-                <span class="logo-bracket">/&gt;</span>
+                <span>&lt;</span>
+                Betti.Dev
+                <span>/&gt;</span>
             </a>
 
-            <nav class="nav-menu" aria-label="Fő navigáció">
+            <button
+                class="menu-button"
+                type="button"
+                aria-label="Menü megnyitása"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu">
+                <a href="#kezdolap">Kezdőlap</a>
                 <a href="#rolam">Rólam</a>
-                <a href="#tudas">Tudásom</a>
+                <a href="#rendszerek">Rendszerek</a>
                 <a href="#projektek">Projektek</a>
-                <a href="#kapcsolat" class="nav-contact">Kapcsolat</a>
+                <a href="#kapcsolat" class="nav-highlight">
+                    Kapcsolat
+                </a>
             </nav>
 
         </div>
@@ -52,440 +79,784 @@
 
     <main>
 
+        <!-- HERO -->
         <section class="hero" id="kezdolap">
-            <div class="container hero-content">
+            <div class="container hero-grid">
 
-                <div class="hero-badge">
-                    <span class="status-dot"></span>
-                    Jelenleg új projektekre is elérhető
-                </div>
+                <div class="hero-content">
 
-                <p class="hero-introduction">
-                    Üdvözöllek, én
-                </p>
-
-                <h1>
-                    Bettianyu vagyok
-                    <span>lengyel programozó és webfejlesztő</span>
-                </h1>
-
-                <p class="hero-description">
-                    Modern, gyors és reszponzív weboldalakat készítek.
-                    A látványos megjelenést tiszta, átlátható kóddal és
-                    felhasználóbarát megoldásokkal kombinálom.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#projektek" class="button button-primary">
-                        Projektjeim megtekintése
-                        <span aria-hidden="true">→</span>
-                    </a>
-
-                    <a href="#kapcsolat" class="button button-secondary">
-                        Kapcsolatfelvétel
-                    </a>
-                </div>
-
-                <div class="hero-statistics">
-
-                    <div class="statistic">
-                        <strong>HTML5</strong>
-                        <span>Szemantikus weboldalak</span>
+                    <div class="availability">
+                        <span class="availability-dot"></span>
+                        Roblox játékfejlesztő
                     </div>
 
-                    <div class="statistic">
-                        <strong>CSS3</strong>
-                        <span>Modern megjelenés</span>
+                    <p class="hero-small-title">
+                        Üdvözöllek a portfóliómban
+                    </p>
+
+                    <h1>
+                        Játékvilágokat
+                        <span class="gradient-text">építek kódból.</span>
+                    </h1>
+
+                    <div class="typing-line">
+                        <span class="typing-prefix">&gt;</span>
+
+                        <span
+                            class="typing-text"
+                            data-typing
+                        ></span>
+
+                        <span class="typing-cursor"></span>
                     </div>
 
-                    <div class="statistic">
-                        <strong>JavaScript</strong>
-                        <span>Interaktív funkciók</span>
+                    <p class="hero-description">
+                        Bettianyu vagyok, Roblox játékfejlesztő és Lua/Luau
+                        programozó. Egyedi játékrendszereket, látványos
+                        interakciókat és működő játékmechanikákat készítek
+                        Roblox Studio környezetben.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a
+                            href="#projektek"
+                            class="button button-primary magnetic"
+                        >
+                            <span>Projektjeim</span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M5 12h14M13 6l6 6-6 6"
+                                />
+                            </svg>
+                        </a>
+
+                        <a
+                            href="#rolam"
+                            class="button button-secondary magnetic"
+                        >
+                            Bemutatkozás
+                        </a>
+
+                    </div>
+
+                    <div class="hero-technologies">
+
+                        <div class="hero-tech">
+                            <span class="tech-dot"></span>
+
+                            <div>
+                                <strong>Lua / Luau</strong>
+                                <small>Programozás</small>
+                            </div>
+                        </div>
+
+                        <div class="hero-tech">
+                            <span class="tech-dot"></span>
+
+                            <div>
+                                <strong>Roblox Studio</strong>
+                                <small>Játékfejlesztés</small>
+                            </div>
+                        </div>
+
+                        <div class="hero-tech">
+                            <span class="tech-dot"></span>
+
+                            <div>
+                                <strong>Game Systems</strong>
+                                <small>Rendszerépítés</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Profilkép -->
+                <div class="hero-visual" data-parallax>
+
+                    <div class="visual-code visual-code-one">
+                        <span>local</span> developer = "Bettianyu"
+                    </div>
+
+                    <div class="visual-code visual-code-two">
+                        <span>game</span>:CreateWorld()
+                    </div>
+
+                    <div class="visual-code visual-code-three">
+                        return <span>true</span>
+                    </div>
+
+                    <div class="profile-frame">
+
+                        <div class="profile-corner corner-top-left"></div>
+                        <div class="profile-corner corner-top-right"></div>
+                        <div class="profile-corner corner-bottom-left"></div>
+                        <div class="profile-corner corner-bottom-right"></div>
+
+                        <div class="profile-scan"></div>
+
+                        <img
+                            src="Betti.jpg"
+                            alt="Bettianyu Roblox játékfejlesztő"
+                            class="profile-image"
+                        >
+
+                        <div class="profile-overlay">
+
+                            <div>
+                                <span>Játékfejlesztő</span>
+                                <strong>Bettianyu</strong>
+                            </div>
+
+                            <div class="online-status">
+                                <span></span>
+                                ONLINE
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-badge badge-lua">
+                        <strong>LUA</strong>
+                        <span>MAIN LANGUAGE</span>
+                    </div>
+
+                    <div class="floating-badge badge-roblox">
+                        <strong>RBLX</strong>
+                        <span>GAME DEVELOPMENT</span>
                     </div>
 
                 </div>
 
             </div>
+
+            <a href="#rolam" class="scroll-indicator">
+                <span>Görgess lefelé</span>
+                <div class="scroll-mouse">
+                    <div></div>
+                </div>
+            </a>
         </section>
 
+        <!-- MOZGÓ SZÖVEGSÁV -->
+        <section class="marquee-section" aria-hidden="true">
+            <div class="marquee">
+                <div class="marquee-content">
+                    <span>ROBLOX STUDIO</span>
+                    <i></i>
+                    <span>LUA / LUAU</span>
+                    <i></i>
+                    <span>GAME SYSTEMS</span>
+                    <i></i>
+                    <span>INTERAKTÍV VILÁGOK</span>
+                    <i></i>
+                    <span>ROBLOX STUDIO</span>
+                    <i></i>
+                    <span>LUA / LUAU</span>
+                    <i></i>
+                    <span>GAME SYSTEMS</span>
+                    <i></i>
+                    <span>INTERAKTÍV VILÁGOK</span>
+                    <i></i>
+                </div>
+
+                <div class="marquee-content">
+                    <span>ROBLOX STUDIO</span>
+                    <i></i>
+                    <span>LUA / LUAU</span>
+                    <i></i>
+                    <span>GAME SYSTEMS</span>
+                    <i></i>
+                    <span>INTERAKTÍV VILÁGOK</span>
+                    <i></i>
+                    <span>ROBLOX STUDIO</span>
+                    <i></i>
+                    <span>LUA / LUAU</span>
+                    <i></i>
+                    <span>GAME SYSTEMS</span>
+                    <i></i>
+                    <span>INTERAKTÍV VILÁGOK</span>
+                    <i></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- RÓLAM -->
         <section class="section" id="rolam">
             <div class="container">
 
-                <div class="section-heading">
-                    <p class="section-label">01. Rólam</p>
+                <div class="section-heading" data-reveal>
+                    <span class="section-number">01</span>
 
-                    <h2>
-                        Az ötleteket modern
-                        <span>digitális megoldásokká alakítom.</span>
-                    </h2>
+                    <div>
+                        <p class="section-label">Bemutatkozás</p>
+
+                        <h2>
+                            Több mint egyszerű
+                            <span class="gradient-text">scriptelés.</span>
+                        </h2>
+                    </div>
                 </div>
 
                 <div class="about-grid">
 
-                    <article class="about-card about-main-card">
-                        <div class="card-number">01</div>
+                    <article
+                        class="glass-card about-main"
+                        data-reveal
+                    >
+                        <div class="card-glow"></div>
 
-                        <h3>Ki vagyok én?</h3>
+                        <span class="terminal-label">
+                            BETTI_PROFILE.LUA
+                        </span>
+
+                        <h3>
+                            Helló, Bettianyu vagyok.
+                        </h3>
 
                         <p>
-                            Bettianyu vagyok, lengyel programozó és webfejlesztő.
-                            Szeretek modern, látványos és könnyen használható
-                            weboldalakat készíteni.
+                            Roblox játékokat, működő rendszereket és
+                            interaktív élményeket készítek. Szeretem, amikor
+                            egy ötletből nem csak látványos, hanem stabilan
+                            működő játékelem születik.
                         </p>
 
                         <p>
-                            Fontos számomra a rendezett kód, az igényes megjelenés,
-                            a gyors működés és az, hogy az oldal számítógépen,
-                            tableten és telefonon is tökéletesen használható legyen.
+                            A Lua nyelv nekem olyan mint a Lengyel :D
                         </p>
+
+                        <p>
+                            A fejlesztés során fontos számomra az átlátható
+                            felépítés, a jó teljesítmény, a mobilos
+                            használhatóság és az, hogy a játékos valóban
+                            élvezze az elkészült rendszert.
+                        </p>
+
+                        <div class="code-window">
+
+                            <div class="code-window-header">
+                                <div class="window-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <small>DeveloperProfile.lua</small>
+                            </div>
+
+                            <pre><code><span class="code-purple">local</span> Bettianyu = {
+    Role = <span class="code-green">"Roblox Developer"</span>,
+    Language = <span class="code-green">"Lua / Luau"</span>,
+    Creative = <span class="code-blue">true</span>,
+    ReadyToBuild = <span class="code-blue">true</span>
+}
+
+<span class="code-purple">return</span> Bettianyu</code></pre>
+
+                        </div>
+
                     </article>
 
-                    <article class="about-card">
-                        <div class="card-icon">⌘</div>
+                    <div class="about-side">
 
-                        <h3>Tiszta kód</h3>
+                        <article
+                            class="glass-card mini-card"
+                            data-reveal
+                        >
+                            <div class="mini-icon">
+                                &lt;/&gt;
+                            </div>
 
-                        <p>
-                            Átlátható, rendezett és könnyen továbbfejleszthető
-                            kódot írok.
-                        </p>
-                    </article>
+                            <h3>Lua fejlesztés</h3>
 
-                    <article class="about-card">
-                        <div class="card-icon">✦</div>
+                            <p>
+                                Átlátható és jól szervezett Lua/Luau
+                                scriptek Roblox játékokhoz.
+                            </p>
+                        </article>
 
-                        <h3>Modern dizájn</h3>
+                        <article
+                            class="glass-card mini-card"
+                            data-reveal
+                        >
+                            <div class="mini-icon">
+                                ◈
+                            </div>
 
-                        <p>
-                            Elegáns és professzionális felületeket készítek a
-                            legújabb webes trendek alapján.
-                        </p>
-                    </article>
+                            <h3>Játékmechanikák</h3>
 
-                    <article class="about-card">
-                        <div class="card-icon">⚡</div>
+                            <p>
+                                Egyedi funkciók, interakciók, eventek és
+                                komplett játékrendszerek.
+                            </p>
+                        </article>
 
-                        <h3>Gyors működés</h3>
+                        <article
+                            class="glass-card mini-card"
+                            data-reveal
+                        >
+                            <div class="mini-icon">
+                                ⚡
+                            </div>
 
-                        <p>
-                            A weboldalakat gyors működésre és megfelelő
-                            teljesítményre optimalizálom.
-                        </p>
-                    </article>
+                            <h3>Optimalizálás</h3>
+
+                            <p>
+                                Teljesítménybarát megoldások számítógépre
+                                és mobileszközökre.
+                            </p>
+                        </article>
+
+                    </div>
 
                 </div>
             </div>
         </section>
 
-        <section class="section skills-section" id="tudas">
+        <!-- RENDSZEREK -->
+        <section
+            class="section systems-section"
+            id="rendszerek"
+        >
             <div class="container">
 
-                <div class="section-heading">
-                    <p class="section-label">02. Tudásom</p>
+                <div class="section-heading" data-reveal>
+                    <span class="section-number">02</span>
 
-                    <h2>
-                        Programozási nyelvek és
-                        <span>technológiák.</span>
-                    </h2>
+                    <div>
+                        <p class="section-label">Fejlesztési területek</p>
+
+                        <h2>
+                            Roblox rendszerek
+                            <span class="gradient-text">profi alapokon.</span>
+                        </h2>
+                    </div>
                 </div>
 
-                <div class="skills-grid">
+                <div class="systems-grid">
 
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">&lt;/&gt;</span>
-                            <span class="skill-level">Haladó</span>
-                        </div>
+                    <article class="system-card" data-reveal>
+                        <span class="system-number">01</span>
 
-                        <h3>HTML5</h3>
+                        <div class="system-icon">⚙</div>
+
+                        <h3>Játékrendszerek</h3>
 
                         <p>
-                            Szemantikus weboldalstruktúrák, űrlapok,
-                            akadálymentesség és megfelelő tartalmi felépítés.
+                            Körök, feladatok, események, játékállapotok,
+                            mentések és különböző játékmechanikák.
                         </p>
 
-                        <div class="progress">
-                            <span style="width: 94%"></span>
+                        <div class="system-tags">
+                            <span>Game Loop</span>
+                            <span>Events</span>
+                            <span>Logic</span>
                         </div>
                     </article>
 
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">{ }</span>
-                            <span class="skill-level">Haladó</span>
-                        </div>
+                    <article class="system-card" data-reveal>
+                        <span class="system-number">02</span>
 
-                        <h3>CSS3</h3>
+                        <div class="system-icon">⌁</div>
+
+                        <h3>NPC rendszerek</h3>
 
                         <p>
-                            Reszponzív dizájn, animációk, Flexbox, Grid és
-                            modern vizuális effektek.
+                            Interaktív karakterek, animációk, párbeszédek,
+                            útvonalak és különleges NPC funkciók.
                         </p>
 
-                        <div class="progress">
-                            <span style="width: 91%"></span>
+                        <div class="system-tags">
+                            <span>NPC</span>
+                            <span>Animation</span>
+                            <span>Pathfinding</span>
                         </div>
                     </article>
 
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">JS</span>
-                            <span class="skill-level">Középhaladó</span>
-                        </div>
+                    <article class="system-card" data-reveal>
+                        <span class="system-number">03</span>
 
-                        <h3>JavaScript</h3>
+                        <div class="system-icon">◫</div>
+
+                        <h3>Felhasználói felületek</h3>
 
                         <p>
-                            Interaktív weboldalelemek, eseménykezelés és
-                            dinamikusan változó tartalmak készítése.
+                            Modern Roblox kezelőfelületek, menük,
+                            visszajelzések és interaktív képernyők.
                         </p>
 
-                        <div class="progress">
-                            <span style="width: 78%"></span>
+                        <div class="system-tags">
+                            <span>UI Logic</span>
+                            <span>Menus</span>
+                            <span>UX</span>
                         </div>
                     </article>
 
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">PHP</span>
-                            <span class="skill-level">Középhaladó</span>
-                        </div>
+                    <article class="system-card" data-reveal>
+                        <span class="system-number">04</span>
 
-                        <h3>PHP</h3>
+                        <div class="system-icon">⇄</div>
+
+                        <h3>Kliens és szerver</h3>
 
                         <p>
-                            Bejelentkezési rendszerek, űrlapfeldolgozás,
-                            adatbázis-kezelés és szerveroldali funkciók.
+                            Biztonságos RemoteEvent kommunikáció,
+                            különválasztott kliens- és szerverlogika.
                         </p>
 
-                        <div class="progress">
-                            <span style="width: 72%"></span>
+                        <div class="system-tags">
+                            <span>Client</span>
+                            <span>Server</span>
+                            <span>Remotes</span>
                         </div>
                     </article>
 
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">DB</span>
-                            <span class="skill-level">Középhaladó</span>
-                        </div>
+                    <article class="system-card" data-reveal>
+                        <span class="system-number">05</span>
 
-                        <h3>MySQL</h3>
+                        <div class="system-icon">✦</div>
+
+                        <h3>Effektek és animációk</h3>
 
                         <p>
-                            Adatbázisok, táblák és lekérdezések létrehozása,
-                            valamint adatok biztonságos tárolása.
+                            Tweenek, vizuális effektek, hangok és
+                            animációkkal összekapcsolt játékelemek.
                         </p>
 
-                        <div class="progress">
-                            <span style="width: 70%"></span>
+                        <div class="system-tags">
+                            <span>Tween</span>
+                            <span>VFX</span>
+                            <span>Sounds</span>
                         </div>
                     </article>
 
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">PY</span>
-                            <span class="skill-level">Középhaladó</span>
-                        </div>
+                    <article class="system-card" data-reveal>
+                        <span class="system-number">06</span>
 
-                        <h3>Python</h3>
+                        <div class="system-icon">▣</div>
 
-                        <p>
-                            Egyszerűbb programok, automatizálási feladatok és
-                            különböző programozási megoldások készítése.
-                        </p>
-
-                        <div class="progress">
-                            <span style="width: 74%"></span>
-                        </div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">C++</span>
-                            <span class="skill-level">Középhaladó</span>
-                        </div>
-
-                        <h3>C és C++</h3>
+                        <h3>Moduláris felépítés</h3>
 
                         <p>
-                            Programozási alapok, algoritmusok, változók,
-                            függvények és objektumorientált megoldások.
+                            Könnyen kezelhető ModuleScriptek és
+                            rendezett, továbbfejleszthető struktúra.
                         </p>
 
-                        <div class="progress">
-                            <span style="width: 68%"></span>
-                        </div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">JAVA</span>
-                            <span class="skill-level">Középhaladó</span>
-                        </div>
-
-                        <h3>Java</h3>
-
-                        <p>
-                            Objektumorientált programok és egyszerűbb
-                            alkalmazások fejlesztése.
-                        </p>
-
-                        <div class="progress">
-                            <span style="width: 66%"></span>
-                        </div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-header">
-                            <span class="skill-symbol">LUA</span>
-                            <span class="skill-level">Haladó</span>
-                        </div>
-
-                        <h3>Lua</h3>
-
-                        <p>
-                            Játékrendszerek, interaktív funkciók és különböző
-                            szkriptek készítése.
-                        </p>
-
-                        <div class="progress">
-                            <span style="width: 87%"></span>
+                        <div class="system-tags">
+                            <span>Modules</span>
+                            <span>Structure</span>
+                            <span>Clean Code</span>
                         </div>
                     </article>
 
                 </div>
+
             </div>
         </section>
 
-        <section class="section" id="projektek">
+        <!-- LUA -->
+        <section class="section language-section">
             <div class="container">
 
-                <div class="section-heading">
-                    <p class="section-label">03. Projektek</p>
+                <div class="language-card" data-reveal>
 
-                    <h2>
-                        Néhány kiemelt
-                        <span>munkám.</span>
-                    </h2>
+                    <div class="language-decoration">
+                        LUA
+                    </div>
+
+                    <div class="language-content">
+
+                        <div class="language-logo">
+                            LUA
+                        </div>
+
+                        <div>
+                            <p class="section-label">
+                                Fő programozási nyelv
+                            </p>
+
+                            <h2>
+                                Lua és Luau
+                            </h2>
+
+                            <p>
+                                A portfólióm kizárólag Roblox
+                                játékfejlesztésre és Lua/Luau
+                                programozásra épül.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="language-info">
+
+                        <div>
+                            <span>01</span>
+                            <strong>Roblox Studio</strong>
+                        </div>
+
+                        <div>
+                            <span>02</span>
+                            <strong>Lua / Luau</strong>
+                        </div>
+
+                        <div>
+                            <span>03</span>
+                            <strong>Game Development</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJEKTEK -->
+        <section class="section projects-section" id="projektek">
+            <div class="container">
+
+                <div class="section-heading" data-reveal>
+                    <span class="section-number">03</span>
+
+                    <div>
+                        <p class="section-label">Munkáim</p>
+
+                        <h2>
+                            Kiemelt Roblox
+                            <span class="gradient-text">projektjeim.</span>
+                        </h2>
+                    </div>
                 </div>
 
                 <div class="projects-grid">
 
-                    <article class="project-card">
-                        <div class="project-top">
-                            <span class="project-number">01</span>
-                            <span class="project-category">Céges weboldal</span>
-                        </div>
+                    <article
+                        class="project-card project-large"
+                        data-reveal
+                    >
+                        <div class="project-background project-purple"></div>
 
-                        <h3>Modern üzleti weboldal</h3>
+                        <div class="project-content">
 
-                        <p>
-                            Professzionális és reszponzív bemutatkozó oldal
-                            szolgáltatásokkal, kapcsolatfelvételi lehetőséggel
-                            és modern megjelenéssel.
-                        </p>
+                            <div class="project-top">
+                                <span class="project-type">
+                                    ROBLOX GAME
+                                </span>
 
-                        <div class="project-technologies">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-                    </article>
+                                <span class="project-index">01</span>
+                            </div>
 
-                    <article class="project-card featured-project">
-                        <div class="project-top">
-                            <span class="project-number">02</span>
-                            <span class="project-category">Webáruház</span>
-                        </div>
+                            <div class="project-bottom">
+                                <h3>Interaktív vidámpark</h3>
 
-                        <h3>Professzionális webshop</h3>
+                                <p>
+                                    Működő attrakciók, NPC árusok,
+                                    animációk, hangok, teleportok és
+                                    játékosinterakciók.
+                                </p>
 
-                        <p>
-                            Termékkategóriákkal, kosárral, felhasználói fiókkal
-                            és adatbázissal rendelkező webáruház.
-                        </p>
+                                <div class="project-tags">
+                                    <span>Lua</span>
+                                    <span>NPC</span>
+                                    <span>Animations</span>
+                                    <span>Game Systems</span>
+                                </div>
+                            </div>
 
-                        <div class="project-technologies">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>PHP</span>
-                            <span>MySQL</span>
                         </div>
                     </article>
 
-                    <article class="project-card">
-                        <div class="project-top">
-                            <span class="project-number">03</span>
-                            <span class="project-category">Játékfejlesztés</span>
+                    <article class="project-card" data-reveal>
+                        <div class="project-background project-blue"></div>
+
+                        <div class="project-content">
+
+                            <div class="project-top">
+                                <span class="project-type">
+                                    SYSTEM
+                                </span>
+
+                                <span class="project-index">02</span>
+                            </div>
+
+                            <div class="project-bottom">
+                                <h3>Admin és eseményrendszer</h3>
+
+                                <p>
+                                    Bejelentések, szavazások, időzített
+                                    eventek és szerveroldali vezérlés.
+                                </p>
+
+                                <div class="project-tags">
+                                    <span>Lua</span>
+                                    <span>RemoteEvents</span>
+                                    <span>Modules</span>
+                                </div>
+                            </div>
+
                         </div>
+                    </article>
 
-                        <h3>Interaktív játékrendszer</h3>
+                    <article class="project-card" data-reveal>
+                        <div class="project-background project-pink"></div>
 
-                        <p>
-                            Lua nyelven készült interaktív játékelemek,
-                            kezelőfelületek és különböző játékmechanikák.
-                        </p>
+                        <div class="project-content">
 
-                        <div class="project-technologies">
-                            <span>Lua</span>
-                            <span>UI</span>
-                            <span>Scripting</span>
+                            <div class="project-top">
+                                <span class="project-type">
+                                    GAMEPLAY
+                                </span>
+
+                                <span class="project-index">03</span>
+                            </div>
+
+                            <div class="project-bottom">
+                                <h3>Játékos interakciók</h3>
+
+                                <p>
+                                    ProximityPrompt funkciók, tárgyhasználat,
+                                    animációk és különleges képességek.
+                                </p>
+
+                                <div class="project-tags">
+                                    <span>Prompts</span>
+                                    <span>Tools</span>
+                                    <span>Effects</span>
+                                </div>
+                            </div>
+
                         </div>
                     </article>
 
                 </div>
+
             </div>
         </section>
 
-        <section class="section contact-section" id="kapcsolat">
+        <!-- MUNKAFOLYAMAT -->
+        <section class="section workflow-section">
             <div class="container">
 
-                <div class="contact-card">
+                <div class="section-heading" data-reveal>
+                    <span class="section-number">04</span>
 
-                    <div class="contact-content">
-                        <p class="section-label">04. Kapcsolat</p>
+                    <div>
+                        <p class="section-label">Munkafolyamat</p>
 
                         <h2>
-                            Alkossunk együtt
-                            <span>valami különlegeset.</span>
+                            Ötlettől a működő
+                            <span class="gradient-text">játékig.</span>
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="workflow">
+
+                    <article class="workflow-step" data-reveal>
+                        <div class="workflow-number">01</div>
+
+                        <div>
+                            <h3>Tervezés</h3>
+
+                            <p>
+                                A játékelem működésének és felépítésének
+                                megtervezése.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="workflow-step" data-reveal>
+                        <div class="workflow-number">02</div>
+
+                        <div>
+                            <h3>Fejlesztés</h3>
+
+                            <p>
+                                A kliens-, szerver- és modulrendszerek
+                                elkészítése Lua/Luau nyelven.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="workflow-step" data-reveal>
+                        <div class="workflow-number">03</div>
+
+                        <div>
+                            <h3>Tesztelés</h3>
+
+                            <p>
+                                Hibák keresése, többjátékos tesztelés és
+                                teljesítményvizsgálat.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="workflow-step" data-reveal>
+                        <div class="workflow-number">04</div>
+
+                        <div>
+                            <h3>Finomhangolás</h3>
+
+                            <p>
+                                Effektek, animációk és játékélmény
+                                tökéletesítése.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KAPCSOLAT -->
+        <section
+            class="section contact-section"
+            id="kapcsolat"
+        >
+            <div class="container">
+
+                <div class="contact-card" data-reveal>
+
+                    <div class="contact-orb"></div>
+
+                    <div class="contact-content">
+                        <p class="section-label">
+                            Kapcsolat
+                        </p>
+
+                        <h2>
+                            Van egy jó Roblox
+                            <span class="gradient-text">játékötleted?</span>
                         </h2>
 
                         <p>
-                            Modern weboldalra, programra vagy egyedi rendszerre
-                            van szükséged? Keress bátran, és beszéljük át az
-                            elképzelésedet.
+                            Beszéljük át az elképzelésedet, és építsünk
+                            belőle egy működő Roblox élményt.
                         </p>
                     </div>
 
-                    <div class="contact-information">
-                        <div class="contact-item">
-                            <span>E-mail</span>
+                    <a
+                        href="mailto:kapcsolat@bettianyu.hu"
+                        class="button button-primary contact-button magnetic"
+                    >
+                        Üzenet küldése
 
-                            <a href="mailto:kapcsolat@bettianyu.hu">
-                                kapcsolat@bettianyu.hu
-                            </a>
-                        </div>
-
-                        <div class="contact-item">
-                            <span>Származás</span>
-                            <strong>Lengyelország</strong>
-                        </div>
-
-                        <div class="contact-item">
-                            <span>Beszélt nyelvek</span>
-                            <strong>Magyar és lengyel</strong>
-                        </div>
-
-                        <a
-                            href="mailto:kapcsolat@bettianyu.hu"
-                            class="button button-primary contact-button"
-                        >
-                            Üzenet küldése
-                            <span aria-hidden="true">→</span>
-                        </a>
-                    </div>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
+                    </a>
 
                 </div>
+
             </div>
         </section>
 
@@ -494,23 +865,19 @@
     <footer class="footer">
         <div class="container footer-content">
 
-            <a href="#kezdolap" class="logo footer-logo">
-                <span class="logo-bracket">&lt;</span>
-                Bettianyu
-                <span class="logo-bracket">/&gt;</span>
+            <a href="#kezdolap" class="logo">
+                <span>&lt;</span>
+                Betti.Dev
+                <span>/&gt;</span>
             </a>
 
             <p>
-                © 2026 Bettianyu. Minden jog fenntartva.
+                Roblox játékfejlesztő • Lua/Luau programozó
             </p>
 
-            <a
-                href="#kezdolap"
-                class="back-to-top"
-                aria-label="Vissza az oldal tetejére"
-            >
-                ↑
-            </a>
+            <p>
+                © <span id="currentYear"></span> Bettianyu
+            </p>
 
         </div>
     </footer>
