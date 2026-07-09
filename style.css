@@ -1,0 +1,1066 @@
+/* ================================
+   ALAPBEÁLLÍTÁSOK
+================================ */
+
+:root {
+    --background: #070811;
+    --background-light: #0d0f1c;
+    --surface: rgba(20, 23, 39, 0.72);
+    --surface-solid: #131625;
+    --surface-hover: #191d30;
+
+    --primary: #8b5cf6;
+    --primary-light: #a78bfa;
+    --secondary: #22d3ee;
+
+    --text: #f8fafc;
+    --text-muted: #a5adbd;
+    --border: rgba(255, 255, 255, 0.09);
+
+    --gradient: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    --shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+
+    --container-width: 1180px;
+    --header-height: 84px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family: "Inter", sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(139, 92, 246, 0.12),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(34, 211, 238, 0.08),
+            transparent 28%
+        ),
+        var(--background);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(calc(100% - 40px), var(--container-width));
+    margin-inline: auto;
+}
+
+.section {
+    position: relative;
+    padding: 120px 0;
+}
+
+/* ================================
+   HÁTTÉRDEKORÁCIÓ
+================================ */
+
+.background-decoration {
+    position: fixed;
+    z-index: -1;
+
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+
+    pointer-events: none;
+}
+
+.background-decoration-one {
+    top: -180px;
+    left: -180px;
+    background: var(--primary);
+}
+
+.background-decoration-two {
+    right: -200px;
+    bottom: -200px;
+    background: var(--secondary);
+}
+
+/* ================================
+   NAVIGÁCIÓ
+================================ */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    background: rgba(7, 8, 17, 0.75);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.navigation {
+    min-height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.logo-bracket {
+    color: var(--secondary);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-menu > a {
+    position: relative;
+
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.nav-menu > a:not(.nav-contact)::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--gradient);
+    border-radius: 10px;
+
+    transition: width 0.25s ease;
+}
+
+.nav-menu > a:hover {
+    color: var(--text);
+}
+
+.nav-menu > a:not(.nav-contact):hover::after {
+    width: 100%;
+}
+
+.nav-contact {
+    padding: 10px 18px;
+
+    color: var(--text) !important;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 10px;
+}
+
+.nav-contact:hover {
+    transform: translateY(-2px);
+    background: rgba(139, 92, 246, 0.2);
+}
+
+/* ================================
+   FŐOLDAL
+================================ */
+
+.hero {
+    min-height: 100vh;
+    padding: calc(var(--header-height) + 100px) 0 90px;
+
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 980px;
+}
+
+.hero-badge {
+    width: fit-content;
+    margin-bottom: 28px;
+    padding: 9px 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #d8f9ff;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 999px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.8);
+
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.55;
+        transform: scale(0.75);
+    }
+}
+
+.hero-introduction {
+    margin-bottom: 10px;
+
+    color: var(--primary-light);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.hero h1 {
+    max-width: 1000px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(3.8rem, 9vw, 7.4rem);
+    font-weight: 700;
+    line-height: 0.97;
+    letter-spacing: -0.065em;
+}
+
+.hero h1 span {
+    margin-top: 23px;
+    display: block;
+
+    color: transparent;
+    font-size: clamp(2rem, 5vw, 4.4rem);
+    line-height: 1.08;
+
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.hero-description {
+    max-width: 720px;
+    margin-top: 32px;
+
+    color: var(--text-muted);
+    font-size: 1.08rem;
+}
+
+.hero-buttons {
+    margin-top: 38px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.button {
+    min-height: 54px;
+    padding: 0 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    font-size: 0.94rem;
+    font-weight: 700;
+
+    border: 1px solid transparent;
+    border-radius: 13px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    color: white;
+    background: var(--gradient);
+    box-shadow: 0 15px 35px rgba(139, 92, 246, 0.24);
+}
+
+.button-primary:hover {
+    box-shadow: 0 20px 45px rgba(139, 92, 246, 0.36);
+}
+
+.button-secondary {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border);
+}
+
+.button-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-statistics {
+    max-width: 760px;
+    margin-top: 75px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.statistic {
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.statistic:not(:last-child) {
+    border-right: 1px solid var(--border);
+}
+
+.statistic strong {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.05rem;
+}
+
+.statistic span {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+/* ================================
+   SZEKCIÓ CÍMEK
+================================ */
+
+.section-heading {
+    max-width: 750px;
+    margin-bottom: 55px;
+}
+
+.section-label {
+    margin-bottom: 14px;
+
+    color: var(--secondary);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.section-heading h2,
+.contact-content h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.section-heading h2 span,
+.contact-content h2 span {
+    color: transparent;
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+/* ================================
+   RÓLAM KÁRTYÁK
+================================ */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(2, 1fr);
+    gap: 18px;
+}
+
+.about-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 260px;
+    padding: 31px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-7px);
+    background: var(--surface-hover);
+    border-color: rgba(139, 92, 246, 0.35);
+}
+
+.about-main-card {
+    grid-row: span 2;
+
+    min-height: 538px;
+    padding: 42px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(139, 92, 246, 0.16),
+            rgba(34, 211, 238, 0.03)
+        ),
+        var(--surface);
+}
+
+.card-number {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+
+    color: rgba(255, 255, 255, 0.06);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.card-icon {
+    width: 47px;
+    height: 47px;
+    margin-bottom: 34px;
+
+    display: grid;
+    place-items: center;
+
+    color: white;
+    font-size: 1.15rem;
+
+    background: var(--gradient);
+    border-radius: 13px;
+    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.25);
+}
+
+.about-card h3 {
+    margin-bottom: 13px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.35rem;
+}
+
+.about-main-card h3 {
+    font-size: 2rem;
+}
+
+.about-card p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+.about-card p + p {
+    margin-top: 16px;
+}
+
+/* ================================
+   KÉPESSÉGEK
+================================ */
+
+.skills-section {
+    background: rgba(255, 255, 255, 0.015);
+    border-block: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    padding: 29px;
+
+    background: rgba(15, 18, 31, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(34, 211, 238, 0.28);
+}
+
+.skill-header {
+    margin-bottom: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.skill-symbol {
+    min-width: 48px;
+    height: 45px;
+    padding-inline: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--secondary);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.15);
+    border-radius: 11px;
+}
+
+.skill-level {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+.skill-card h3 {
+    margin-bottom: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.32rem;
+}
+
+.skill-card p {
+    min-height: 78px;
+
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.progress {
+    width: 100%;
+    height: 5px;
+    margin-top: 25px;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+}
+
+.progress span {
+    height: 100%;
+    display: block;
+
+    background: var(--gradient);
+    border-radius: inherit;
+
+    animation: progressLoad 1.5s ease forwards;
+    transform-origin: left;
+}
+
+@keyframes progressLoad {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* ================================
+   PROJEKTEK
+================================ */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 390px;
+    padding: 32px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.project-card::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--gradient);
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(139, 92, 246, 0.38);
+}
+
+.project-card:hover::before {
+    transform: scaleX(1);
+}
+
+.featured-project {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(139, 92, 246, 0.15),
+            rgba(34, 211, 238, 0.035)
+        ),
+        var(--surface);
+}
+
+.project-top {
+    margin-bottom: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.project-number {
+    color: var(--secondary);
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+}
+
+.project-category {
+    padding: 6px 11px;
+
+    color: var(--text-muted);
+    font-size: 0.7rem;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.project-card h3 {
+    margin-bottom: 14px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.45rem;
+    line-height: 1.25;
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.project-technologies {
+    margin-top: auto;
+    padding-top: 32px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-technologies span {
+    padding: 6px 10px;
+
+    color: var(--primary-light);
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: 7px;
+}
+
+/* ================================
+   KAPCSOLAT
+================================ */
+
+.contact-section {
+    padding-top: 50px;
+}
+
+.contact-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 65px;
+
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(139, 92, 246, 0.18),
+            transparent 40%
+        ),
+        var(--surface-solid);
+
+    border: 1px solid rgba(139, 92, 246, 0.24);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.contact-card::after {
+    content: "";
+
+    position: absolute;
+    right: -130px;
+    bottom: -160px;
+
+    width: 350px;
+    height: 350px;
+
+    background: rgba(34, 211, 238, 0.12);
+    border-radius: 50%;
+    filter: blur(70px);
+
+    pointer-events: none;
+}
+
+.contact-content p:not(.section-label) {
+    max-width: 620px;
+    margin-top: 22px;
+
+    color: var(--text-muted);
+}
+
+.contact-information {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.contact-item {
+    padding-bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-item span {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.contact-item a,
+.contact-item strong {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.contact-item a:hover {
+    color: var(--secondary);
+}
+
+.contact-button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* ================================
+   LÁBLÉC
+================================ */
+
+.footer {
+    padding: 38px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.footer-logo {
+    font-size: 1rem;
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.back-to-top {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+    background: rgba(139, 92, 246, 0.15);
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 950px) {
+    .nav-menu {
+        gap: 18px;
+    }
+
+    .about-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-main-card {
+        grid-column: span 2;
+        grid-row: auto;
+        min-height: 420px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-card {
+        padding: 50px;
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+}
+
+/* ================================
+   MOBIL
+================================ */
+
+@media (max-width: 700px) {
+    :root {
+        --header-height: 72px;
+    }
+
+    .container {
+        width: min(calc(100% - 26px), var(--container-width));
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .navigation {
+        min-height: var(--header-height);
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .logo {
+        font-size: 1.05rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: calc(var(--header-height) + 85px);
+    }
+
+    .hero h1 {
+        font-size: clamp(3rem, 17vw, 4.4rem);
+    }
+
+    .hero h1 span {
+        font-size: clamp(1.8rem, 9vw, 2.8rem);
+    }
+
+    .hero-description {
+        font-size: 0.97rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .hero-statistics {
+        grid-template-columns: 1fr;
+        margin-top: 50px;
+    }
+
+    .statistic:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+        margin-bottom: 38px;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-main-card {
+        grid-column: auto;
+        min-height: 440px;
+        padding: 30px;
+    }
+
+    .about-card {
+        min-height: 240px;
+    }
+
+    .skill-card p {
+        min-height: auto;
+    }
+
+    .project-card {
+        min-height: 360px;
+    }
+
+    .contact-card {
+        padding: 35px 24px;
+        border-radius: 21px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ================================
+   KISEBB MOBIL
+================================ */
+
+@media (max-width: 390px) {
+    .hero-badge {
+        font-size: 0.73rem;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .about-card,
+    .skill-card,
+    .project-card {
+        padding: 24px;
+    }
+}
